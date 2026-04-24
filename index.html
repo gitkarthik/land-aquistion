@@ -1,0 +1,535 @@
+<style>
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --color-text-primary: #111827;
+    --color-text-secondary: #6B7280;
+    --color-text-tertiary: #9CA3AF;
+    --color-background-primary: #FFFFFF;
+    --color-background-secondary: #F9FAFB;
+    --color-border-secondary: #D1D5DB;
+    --color-border-tertiary: #E5E7EB;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-text-primary);
+    background: #F3F4F6;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    line-height: 1.5
+  }
+
+  .wrap {
+    margin: 0 auto
+  }
+
+  .wrap {
+    padding: 1.5rem 0;
+    max-width: 680px
+  }
+
+  h2 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 4px
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    margin-bottom: 1.5rem
+  }
+
+  .section {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 1.25rem;
+    margin-bottom: 1rem
+  }
+
+  .section-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    margin-bottom: 1rem
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px
+  }
+
+  .row.single {
+    grid-template-columns: 1fr
+  }
+
+  .field label {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    margin-bottom: 4px;
+    display: block
+  }
+
+  .field input,
+  .field select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 0.5px solid var(--color-border-secondary);
+    border-radius: var(--border-radius-md);
+    font-size: 14px;
+    background: var(--color-background-primary);
+    color: var(--color-text-primary);
+    height: 36px
+  }
+
+  .field input:focus,
+  .field select:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px #378ADD55
+  }
+
+  .hint {
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+    margin-top: 3px
+  }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 1rem
+  }
+
+  .metric {
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-md);
+    padding: 12px 14px
+  }
+
+  .metric label {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    display: block;
+    margin-bottom: 4px
+  }
+
+  .metric .val {
+    font-size: 20px;
+    font-weight: 500
+  }
+
+  .metric .val.green {
+    color: #0F6E56
+  }
+
+  .metric .val.blue {
+    color: #185FA5
+  }
+
+  .metric .val.red {
+    color: #A32D2D
+  }
+
+  .metric .val.amber {
+    color: #854F0B
+  }
+
+  .breakdown {
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+    margin-bottom: 1rem
+  }
+
+  .brow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    font-size: 13px;
+    border-bottom: 0.5px solid var(--color-border-tertiary)
+  }
+
+  .brow:last-child {
+    border-bottom: none
+  }
+
+  .brow.total {
+    font-weight: 500;
+    background: var(--color-background-secondary)
+  }
+
+  .brow.exempt {
+    background: #E1F5EE;
+    color: #0F6E56
+  }
+
+  .brow .lbl {
+    color: var(--color-text-secondary)
+  }
+
+  .brow.total .lbl {
+    color: var(--color-text-primary)
+  }
+
+  .tag {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-left: 6px
+  }
+
+  .tag.green {
+    background: #E1F5EE;
+    color: #085041
+  }
+
+  .tag.red {
+    background: #FCEBEB;
+    color: #A32D2D
+  }
+
+  .tag.blue {
+    background: #E6F1FB;
+    color: #0C447C
+  }
+
+  .note {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-md);
+    padding: 10px 12px;
+    margin-top: 8px;
+    line-height: 1.6
+  }
+
+  .note strong {
+    font-weight: 500;
+    color: var(--color-text-primary)
+  }
+
+  .divider {
+    border: none;
+    border-top: 0.5px solid var(--color-border-tertiary);
+    margin: 1rem 0
+  }
+
+  .cii-table {
+    width: 100%;
+    font-size: 12px;
+    border-collapse: collapse
+  }
+
+  .cii-table td,
+  .cii-table th {
+    padding: 4px 8px;
+    border: 0.5px solid var(--color-border-tertiary);
+    text-align: center
+  }
+
+  .cii-table th {
+    background: var(--color-background-secondary);
+    font-weight: 500
+  }
+
+  .toggle-cii {
+    font-size: 12px;
+    color: #185FA5;
+    cursor: pointer;
+    text-decoration: underline;
+    margin-top: 6px;
+    display: inline-block
+  }
+
+  #ciiRef {
+    display: none;
+    margin-top: 10px
+  }
+
+  .exemption-box {
+    border: 0.5px solid #9FE1CB;
+    background: #E1F5EE;
+    border-radius: var(--border-radius-md);
+    padding: 12px 14px;
+    margin-top: 8px
+  }
+
+  .exemption-box .etitle {
+    font-size: 13px;
+    font-weight: 500;
+    color: #085041;
+    margin-bottom: 4px
+  }
+
+  .exemption-box .edesc {
+    font-size: 12px;
+    color: #0F6E56;
+    line-height: 1.5
+  }
+</style>
+
+<div class="wrap">
+  <h2>Land Acquisition Tax Calculator</h2>
+  <p class="subtitle">Compulsory acquisition by Chennai Metro Rail — Income Tax computation (India)</p>
+
+  <div class="section">
+    <div class="section-title">Land details</div>
+    <div class="row">
+      <div class="field">
+        <label>Year of original purchase</label>
+        <select id="purchaseYear" onchange="calc()"></select>
+      </div>
+      <div class="field">
+        <label>Year of acquisition by Metro</label>
+        <select id="saleYear" onchange="calc()"></select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Original purchase price (₹)</label>
+        <input type="number" id="purchasePrice" value="" placeholder="e.g. 500000" oninput="calc()" />
+        <div class="hint">Total cost paid including registration</div>
+      </div>
+      <div class="field">
+        <label>Improvement/construction cost (₹)</label>
+        <input type="number" id="improvCost" value="" placeholder="e.g. 2000000" oninput="calc()" />
+        <div class="hint">Building construction cost on this portion</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Compensation received (₹)</label>
+        <input type="number" id="compensation" value="" placeholder="e.g. 3000000" oninput="calc()" />
+      </div>
+      <div class="field">
+        <label>Land type</label>
+        <select id="landType" onchange="calc()">
+          <option value="urban">Urban / Non-agricultural</option>
+          <option value="agri">Agricultural (within notified urban limit)</option>
+          <option value="agriRural">Agricultural (rural)</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Total land area (sq.ft / sq.m)</label>
+        <input type="number" id="totalArea" value="" placeholder="Total land area" oninput="calc()" />
+      </div>
+      <div class="field">
+        <label>Area acquired by Metro</label>
+        <input type="number" id="acquiredArea" value="" placeholder="Acquired portion" oninput="calc()" />
+        <div class="hint">Used to apportion original cost</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Your income tax slab</label>
+        <select id="taxSlab" onchange="calc()">
+          <option value="0">No other taxable income</option>
+          <option value="0.05">5% slab</option>
+          <option value="0.10">10% slab</option>
+          <option value="0.15">15% slab</option>
+          <option value="0.20">20% slab</option>
+          <option value="0.30" selected>30% slab</option>
+        </select>
+        <div class="hint">Relevant only if asset held &lt;2 years (STCG)</div>
+      </div>
+      <div class="field">
+        <label>Year of improvement (if any)</label>
+        <select id="improvYear" onchange="calc()">
+          <option value="">— No improvement —</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="resultsSection">
+    <div class="section-title">Computation result</div>
+    <div class="result-grid" id="summaryCards"></div>
+    <div class="breakdown" id="breakdownTable"></div>
+    <div id="noteBox"></div>
+    <div id="exemptionBox"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Cost Inflation Index (CII) reference</div>
+    <span class="toggle-cii" onclick="toggleCII()">Show / hide CII table</span>
+    <div id="ciiRef">
+      <table class="cii-table" id="ciiTableEl"></table>
+    </div>
+  </div>
+</div>
+
+<script>
+  const CII = {
+    2001: 100, 2002: 105, 2003: 109, 2004: 113, 2005: 117, 2006: 122, 2007: 129,
+    2008: 137, 2009: 148, 2010: 167, 2011: 184, 2012: 200, 2013: 220, 2014: 240,
+    2015: 254, 2016: 264, 2017: 272, 2018: 280, 2019: 289, 2020: 301, 2021: 317,
+    2022: 331, 2023: 348, 2024: 363, 2025: 376
+  };
+  const BASE_YEAR = 2001;
+
+  function populateYears() {
+    const py = document.getElementById('purchaseYear');
+    const sy = document.getElementById('saleYear');
+    const iy = document.getElementById('improvYear');
+    const years = Object.keys(CII).map(Number).sort();
+    py.innerHTML = ''; sy.innerHTML = '';
+    years.forEach(y => {
+      py.innerHTML += `<option value="${y}" ${y === 2010 ? 'selected' : ''}>${y}-${(y + 1).toString().slice(-2)}</option>`;
+      sy.innerHTML += `<option value="${y}" ${y === 2024 ? 'selected' : ''}>${y}-${(y + 1).toString().slice(-2)}</option>`;
+    });
+    iy.innerHTML = '<option value="">— No improvement —</option>';
+    years.forEach(y => {
+      iy.innerHTML += `<option value="${y}">${y}-${(y + 1).toString().slice(-2)}</option>`;
+    });
+  }
+
+  function fmt(n) { return '₹' + Math.round(n).toLocaleString('en-IN') }
+  function pct(n) { return (n * 100).toFixed(2) + '%' }
+
+  function calc() {
+    const purchYear = +document.getElementById('purchaseYear').value;
+    const saleYear = +document.getElementById('saleYear').value;
+    const rawPurchase = +document.getElementById('purchasePrice').value || 0;
+    const improvCost = +document.getElementById('improvCost').value || 0;
+    const compensation = +document.getElementById('compensation').value || 0;
+    const landType = document.getElementById('landType').value;
+    const taxSlab = +document.getElementById('taxSlab').value;
+    const totalArea = +document.getElementById('totalArea').value || 1;
+    const acquiredArea = +document.getElementById('acquiredArea').value || totalArea;
+    const improvYearVal = document.getElementById('improvYear').value;
+
+    const ratio = Math.min(acquiredArea / totalArea, 1);
+    const purchasePrice = rawPurchase * ratio;
+
+    const holdingYears = saleYear - purchYear;
+    const isLT = holdingYears >= 2;
+
+    const ciiPurch = CII[purchYear] || CII[2001];
+    const ciiSale = CII[saleYear] || CII[2025];
+    const ciiImprov = improvYearVal ? CII[+improvYearVal] : null;
+
+    let indexedCost = 0, indexedImprov = 0;
+    if (isLT) {
+      indexedCost = purchasePrice * (ciiSale / ciiPurch);
+      indexedImprov = ciiImprov ? (improvCost * ratio) * (ciiSale / ciiImprov) : (improvCost * ratio) * (ciiSale / ciiPurch);
+    } else {
+      indexedCost = purchasePrice;
+      indexedImprov = improvCost * ratio;
+    }
+    const totalIndexed = indexedCost + indexedImprov;
+    const capitalGain = Math.max(compensation - totalIndexed, 0);
+
+    let taxRate = 0, taxLabel = '', taxable = capitalGain;
+    let isExempt = false, exemptReason = '';
+
+    if (landType === 'agriRural') {
+      isExempt = true;
+      taxable = 0;
+      exemptReason = 'Agricultural rural land is not a capital asset under Section 2(14) of the Income Tax Act. Compensation is fully exempt from capital gains tax.';
+      taxLabel = 'Exempt';
+    } else if (landType === 'agri') {
+      isExempt = true;
+      taxable = 0;
+      exemptReason = 'Compensation for compulsory acquisition of agricultural land (within urban limits) by government notification is exempt under Section 10(37) of the Income Tax Act.';
+      taxLabel = 'Exempt (Sec 10(37))';
+    } else {
+      if (isLT) {
+        taxRate = 0.20;
+        taxLabel = 'LTCG @ 20% (with indexation)';
+      } else {
+        taxRate = taxSlab;
+        taxLabel = `STCG @ ${(taxSlab * 100).toFixed(0)}% (added to income)`;
+      }
+    }
+
+    const tax = taxable * taxRate;
+    const surcharge = tax > 1000000 ? (tax * 0.15) : (tax > 500000 ? tax * 0.10 : 0);
+    const cess = (tax + surcharge) * 0.04;
+    const totalTax = tax + surcharge + cess;
+    const netReceived = compensation - totalTax;
+
+    const sc = document.getElementById('summaryCards');
+    sc.innerHTML = `
+    <div class="metric"><label>Compensation received</label><div class="val blue">${fmt(compensation)}</div></div>
+    <div class="metric"><label>Indexed cost (apportioned)</label><div class="val">${fmt(totalIndexed)}</div></div>
+    <div class="metric"><label>Taxable capital gain</label><div class="val ${capitalGain > 0 ? 'amber' : 'green'}">${fmt(taxable)}</div></div>
+    <div class="metric"><label>Total tax payable</label><div class="val ${totalTax > 0 ? 'red' : 'green'}">${fmt(totalTax)}</div></div>
+  `;
+
+    const bt = document.getElementById('breakdownTable');
+    const gainType = isLT ? 'Long Term Capital Gain' : 'Short Term Capital Gain';
+    const indexNote = isLT ? ` (CII ${ciiPurch} → ${ciiSale})` : '';
+
+    bt.innerHTML = `
+    <div class="brow"><span class="lbl">Gross compensation received</span><span>${fmt(compensation)}</span></div>
+    <div class="brow"><span class="lbl">Apportioned purchase cost${indexNote}</span><span>−${fmt(purchasePrice)}</span></div>
+    ${improvCost > 0 ? `<div class="brow"><span class="lbl">Apportioned improvement cost (indexed)</span><span>−${fmt(improvCost * ratio)}</span></div>` : ''}
+    ${isLT && improvCost > 0 ? `<div class="brow"><span class="lbl">Total indexed cost of acquisition</span><span>${fmt(totalIndexed)}</span></div>` : ''}
+    <div class="brow total"><span class="lbl">${gainType} <span class="tag ${isLT ? 'blue' : 'amber'}">${isLT ? 'LTCG' : 'STCG'} — held ${holdingYears}y</span></span><span>${fmt(capitalGain)}</span></div>
+    ${isExempt ? `<div class="brow exempt"><span class="lbl">Exempt from tax <span class="tag green">Sec ${landType === 'agriRural' ? '2(14)' : '10(37)'})</span></span><span>−${fmt(capitalGain)}</span></div>` : ''}
+    <div class="brow"><span class="lbl">Taxable gain</span><span>${fmt(taxable)}</span></div>
+    <div class="brow"><span class="lbl">Tax @ ${taxLabel}</span><span>${fmt(tax)}</span></div>
+    ${surcharge > 0 ? `<div class="brow"><span class="lbl">Surcharge (${tax > 1000000 ? 15 : 10}%)</span><span>${fmt(surcharge)}</span></div>` : ''}
+    <div class="brow"><span class="lbl">Health & Education Cess (4%)</span><span>${fmt(cess)}</span></div>
+    <div class="brow total"><span class="lbl">Total tax liability</span><span style="color:${totalTax > 0 ? '#A32D2D' : '#0F6E56'}">${fmt(totalTax)}</span></div>
+    <div class="brow total"><span class="lbl">Net amount after tax</span><span style="color:#185FA5">${fmt(netReceived)}</span></div>
+  `;
+
+    const nb = document.getElementById('noteBox');
+    const eb = document.getElementById('exemptionBox');
+
+    if (isExempt) {
+      nb.innerHTML = `<div class="note"><strong>Note:</strong> ${exemptReason}</div>`;
+      eb.innerHTML = '';
+    } else if (isLT && capitalGain > 0) {
+      nb.innerHTML = `<div class="note"><strong>Note:</strong> Since the land was held for ${holdingYears} years (&gt;2 years), this qualifies as Long Term Capital Gain. Indexation benefit is available using Cost Inflation Index (base year 2001-02). Surcharge applies if total tax exceeds ₹5 lakh (10%) or ₹10 lakh (15%).</div>`;
+      eb.innerHTML = `<div class="exemption-box"><div class="etitle">Potential exemptions available</div><div class="edesc">
+      <strong>Section 54EC:</strong> Invest up to ₹50 lakh in NHAI / REC bonds within 6 months of receipt to claim exemption on that portion of LTCG.<br>
+      <strong>Section 54F:</strong> If you invest the entire net sale proceeds in a new residential house within 2 years (purchase) or 3 years (construction), full LTCG is exempt.<br>
+      <strong>Section 54D:</strong> If you reinvest in another industrial undertaking land/building, the gain is exempt.<br>
+      Consult a CA to choose the right exemption for your situation.
+    </div></div>`;
+    } else if (!isLT && capitalGain > 0) {
+      nb.innerHTML = `<div class="note"><strong>Note:</strong> Asset held for less than 2 years — this is Short Term Capital Gain, added to your income and taxed at your slab rate. Indexation is not available for STCG.</div>`;
+      eb.innerHTML = '';
+    } else {
+      nb.innerHTML = `<div class="note"><strong>Note:</strong> No taxable gain (indexed cost exceeds compensation). However, you should still report this in your ITR as a capital transaction.</div>`;
+      eb.innerHTML = '';
+    }
+  }
+
+  function toggleCII() {
+    const el = document.getElementById('ciiRef');
+    el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    if (el.style.display === 'block') {
+      const t = document.getElementById('ciiTableEl');
+      t.innerHTML = '<tr><th>FY</th><th>CII</th><th>FY</th><th>CII</th></tr>';
+      const keys = Object.keys(CII).map(Number).sort();
+      for (let i = 0; i < keys.length; i += 2) {
+        const y1 = keys[i], y2 = keys[i + 1];
+        t.innerHTML += `<tr><td>${y1}-${(y1 + 1).toString().slice(-2)}</td><td>${CII[y1]}</td>
+        <td>${y2 ? y2 + '-' + (y2 + 1).toString().slice(-2) : ''}</td><td>${y2 ? CII[y2] : ''}</td></tr>`;
+      }
+    }
+  }
+
+  populateYears();
+  calc();
+</script>
