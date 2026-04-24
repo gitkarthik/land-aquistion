@@ -1,13 +1,13 @@
 <style>
   :root {
     --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --color-text-primary: #111827;
-    --color-text-secondary: #6B7280;
+    --color-text-primary: #1E1B4B;
+    --color-text-secondary: #5B5EA6;
     --color-text-tertiary: #9CA3AF;
     --color-background-primary: #FFFFFF;
-    --color-background-secondary: #F9FAFB;
-    --color-border-secondary: #D1D5DB;
-    --color-border-tertiary: #E5E7EB;
+    --color-background-secondary: #F5F3FF;
+    --color-border-secondary: #C4B5FD;
+    --color-border-tertiary: #DDD6FE;
     --border-radius-md: 8px;
     --border-radius-lg: 12px;
   }
@@ -21,10 +21,11 @@
   body {
     font-family: var(--font-sans);
     color: var(--color-text-primary);
-    background: #F3F4F6;
+    background: linear-gradient(135deg, #EDE9FE 0%, #E0F2FE 50%, #FCE7F3 100%);
     min-height: 100vh;
     padding: 2rem 1rem;
-    line-height: 1.5
+    line-height: 1.6;
+    font-size: 16px;
   }
 
   .wrap {
@@ -37,32 +38,36 @@
   }
 
   h2 {
-    font-size: 18px;
-    font-weight: 500;
-    margin-bottom: 4px
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #4F46E5;
   }
 
   .subtitle {
-    font-size: 13px;
+    font-size: 15px;
     color: var(--color-text-secondary);
     margin-bottom: 1.5rem
   }
 
   .section {
     background: var(--color-background-primary);
-    border: 0.5px solid var(--color-border-tertiary);
+    border: 1.5px solid var(--color-border-tertiary);
     border-radius: var(--border-radius-lg);
-    padding: 1.25rem;
-    margin-bottom: 1rem
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 2px 12px rgba(99, 102, 241, 0.07);
   }
 
   .section-title {
     font-size: 13px;
-    font-weight: 500;
-    color: var(--color-text-secondary);
+    font-weight: 700;
+    color: #7C3AED;
     text-transform: uppercase;
-    letter-spacing: .04em;
-    margin-bottom: 1rem
+    letter-spacing: .08em;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #EDE9FE;
   }
 
   .row {
@@ -77,34 +82,37 @@
   }
 
   .field label {
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 500;
     color: var(--color-text-secondary);
-    margin-bottom: 4px;
+    margin-bottom: 5px;
     display: block
   }
 
   .field input,
   .field select {
     width: 100%;
-    padding: 8px 10px;
-    border: 0.5px solid var(--color-border-secondary);
+    padding: 9px 12px;
+    border: 1.5px solid var(--color-border-secondary);
     border-radius: var(--border-radius-md);
-    font-size: 14px;
+    font-size: 15px;
     background: var(--color-background-primary);
     color: var(--color-text-primary);
-    height: 36px
+    height: 40px;
+    transition: border-color 0.2s;
   }
 
   .field input:focus,
   .field select:focus {
     outline: none;
-    box-shadow: 0 0 0 2px #378ADD55
+    border-color: #7C3AED;
+    box-shadow: 0 0 0 3px #7C3AED22;
   }
 
   .hint {
-    font-size: 11px;
+    font-size: 12px;
     color: var(--color-text-tertiary);
-    margin-top: 3px
+    margin-top: 4px
   }
 
   .result-grid {
@@ -115,41 +123,43 @@
   }
 
   .metric {
-    background: var(--color-background-secondary);
+    background: linear-gradient(135deg, #F5F3FF, #EDE9FE);
     border-radius: var(--border-radius-md);
-    padding: 12px 14px
+    padding: 14px 16px;
+    border: 1px solid #DDD6FE;
   }
 
   .metric label {
-    font-size: 12px;
-    color: var(--color-text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    color: #7C3AED;
     display: block;
-    margin-bottom: 4px
+    margin-bottom: 6px
   }
 
   .metric .val {
-    font-size: 20px;
-    font-weight: 500
+    font-size: 22px;
+    font-weight: 700;
   }
 
   .metric .val.green {
-    color: #0F6E56
+    color: #059669
   }
 
   .metric .val.blue {
-    color: #185FA5
+    color: #2563EB
   }
 
   .metric .val.red {
-    color: #A32D2D
+    color: #DC2626
   }
 
   .metric .val.amber {
-    color: #854F0B
+    color: #D97706
   }
 
   .breakdown {
-    border: 0.5px solid var(--color-border-tertiary);
+    border: 1px solid var(--color-border-tertiary);
     border-radius: var(--border-radius-md);
     overflow: hidden;
     margin-bottom: 1rem
@@ -159,9 +169,9 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 14px;
-    font-size: 13px;
-    border-bottom: 0.5px solid var(--color-border-tertiary)
+    padding: 11px 16px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--color-border-tertiary)
   }
 
   .brow:last-child {
@@ -169,13 +179,13 @@
   }
 
   .brow.total {
-    font-weight: 500;
-    background: var(--color-background-secondary)
+    font-weight: 600;
+    background: #F5F3FF;
   }
 
   .brow.exempt {
-    background: #E1F5EE;
-    color: #0F6E56
+    background: #ECFDF5;
+    color: #059669;
   }
 
   .brow .lbl {
@@ -187,73 +197,77 @@
   }
 
   .tag {
-    font-size: 11px;
-    padding: 2px 8px;
+    font-size: 12px;
+    padding: 3px 10px;
     border-radius: 20px;
-    margin-left: 6px
+    margin-left: 6px;
+    font-weight: 600;
   }
 
   .tag.green {
-    background: #E1F5EE;
-    color: #085041
+    background: #D1FAE5;
+    color: #065F46
   }
 
   .tag.red {
-    background: #FCEBEB;
-    color: #A32D2D
+    background: #FEE2E2;
+    color: #991B1B
   }
 
   .tag.blue {
-    background: #E6F1FB;
-    color: #0C447C
+    background: #DBEAFE;
+    color: #1E40AF
   }
 
   .note {
-    font-size: 12px;
+    font-size: 14px;
     color: var(--color-text-secondary);
-    background: var(--color-background-secondary);
+    background: #F5F3FF;
+    border-left: 4px solid #7C3AED;
     border-radius: var(--border-radius-md);
-    padding: 10px 12px;
-    margin-top: 8px;
-    line-height: 1.6
+    padding: 12px 14px;
+    margin-top: 10px;
+    line-height: 1.7
   }
 
   .note strong {
-    font-weight: 500;
-    color: var(--color-text-primary)
+    font-weight: 600;
+    color: #4F46E5;
   }
 
   .divider {
     border: none;
-    border-top: 0.5px solid var(--color-border-tertiary);
+    border-top: 1px solid var(--color-border-tertiary);
     margin: 1rem 0
   }
 
   .cii-table {
     width: 100%;
-    font-size: 12px;
+    font-size: 14px;
     border-collapse: collapse
   }
 
   .cii-table td,
   .cii-table th {
-    padding: 4px 8px;
-    border: 0.5px solid var(--color-border-tertiary);
+    padding: 7px 10px;
+    border: 1px solid var(--color-border-tertiary);
     text-align: center
   }
 
   .cii-table th {
-    background: var(--color-background-secondary);
-    font-weight: 500
+    background: #EDE9FE;
+    color: #4F46E5;
+    font-weight: 600;
   }
 
   .toggle-cii {
-    font-size: 12px;
-    color: #185FA5;
+    font-size: 14px;
+    color: #7C3AED;
     cursor: pointer;
     text-decoration: underline;
     margin-top: 6px;
-    display: inline-block
+    display: inline-block;
+    font-weight: 500;
   }
 
   #ciiRef {
@@ -262,24 +276,25 @@
   }
 
   .exemption-box {
-    border: 0.5px solid #9FE1CB;
-    background: #E1F5EE;
+    border: 1.5px solid #6EE7B7;
+    background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
     border-radius: var(--border-radius-md);
-    padding: 12px 14px;
-    margin-top: 8px
+    padding: 14px 16px;
+    margin-top: 10px
   }
 
   .exemption-box .etitle {
-    font-size: 13px;
-    font-weight: 500;
-    color: #085041;
-    margin-bottom: 4px
+    font-size: 15px;
+    font-weight: 700;
+    color: #065F46;
+    margin-bottom: 6px
   }
 
   .exemption-box .edesc {
     font-size: 12px;
-    color: #0F6E56;
-    line-height: 1.5
+    color: #065F46;
+    line-height: 1.6;
+    font-size: 14px;
   }
 </style>
 
